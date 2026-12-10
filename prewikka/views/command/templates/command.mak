@@ -12,7 +12,7 @@
 
     <div class="modal-header">
       <button type="button" class="close" data-dismiss="modal">&times;</button>
-      <h5 class="modal-title">${ _("Prelude command") }</h5>
+      <h5 class="modal-title">${ _("Concerto Security command") }</h5>
     </div>
 
     <div class="modal-body fixed"></div>
