@@ -3,7 +3,7 @@
 
     <script type="text/javascript">
         prewikka_EventSource({
-            url: "${ url_for('Command.cmdajax', command=command, value=value) }",
+            url: "${ url_for('Command.cmdajax', command=command, value=value, idmefid=idmefid) }",
             message: function(data) {
                 $("div.fixed").append(data);
             }

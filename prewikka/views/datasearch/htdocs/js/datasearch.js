@@ -436,8 +436,13 @@ function DataSearchPage(backend, criterion_config, criterion_config_default, sep
                 var value = selected_value;
                 if ( d.field )
                     value = $('#datasearch_table').jqGrid('getCell', rowid, d.field);
+                var idmef_id = $('#datasearch_table').jqGrid('getCell', rowid, "id");
 
-                $(this).attr("href", href.replace(/%24value/g, encodeURIComponent(value)));
+		var href = $(this).attr("href") || "";
+		var updatedHref = href.replace(/(?:\$value|%24value)/gi, encodeURIComponent(value));
+		updatedHref = updatedHref.replace(/(?:\$id|%24id)/gi, encodeURIComponent(idmef_id));
+		$(this).attr("href", updatedHref);
+
                 if ( d.path )
                     $(this).toggleClass('hidden', d.path !== backend + "." + selected_field.replace(/\(\d+\)/g, ""));
             });

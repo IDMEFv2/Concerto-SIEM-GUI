@@ -44,16 +44,19 @@ class Command(view.View, link.LinkManager):
 
     def _register_link(self, paths, label, command):
         self._commands[label] = command
-        env.linkmanager.add_link(label, paths, lambda x: url_for("command.command", command=label, value=x))
+        env.linkmanager.add_link(label, paths, lambda x: url_for("command.command", command=label, value=x, idmefid='$id'))
 
-    @view.route("/command/<command>/<value>")
-    def cmdajax(self, command, value):
+    @view.route("/command/<command>/<value>/<idmefid>")
+    def cmdajax(self, command, value, idmefid):
         try:
             command = self._commands[command]
         except KeyError:
             raise error.PrewikkaUserError(None, N_("Attempt to execute unregistered command '%s'", command))
 
-        command = command.replace("$value", value).split(" ")
+        command = command.replace("$value", value)
+        if idmefid is not None:
+            command = command.replace("$id", idmefid)
+        command = command.split(" ")
 
         env.request.web.send_stream(json.dumps(_("Running the command") + "<br />..........................................<br />"), sync=True)
         try:
@@ -70,4 +73,4 @@ class Command(view.View, link.LinkManager):
 
     @view.route("/command/<command>")
     def command(self, command):
-        return template.PrewikkaTemplate(__name__, "templates/command.mak").dataset(command=command, value=env.request.parameters["value"])
+        return template.PrewikkaTemplate(__name__, "templates/command.mak").dataset(command=command, value=env.request.parameters["value"], idmefid=env.request.parameters["idmefid"])
