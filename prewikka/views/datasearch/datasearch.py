@@ -464,6 +464,8 @@ class DataSearch(view.View):
     def _prepare_fields(self):
         for field in sorted(self._get_fields(), key=self._default_order):
             field = field.split(".", 1)[1]
+            for cl in ["target", "source", "sensor"]:
+                field = field.replace('%s.' % cl,'%s(0).' % cl)
 
             self.all_fields.append(field)
             self.fields_info[field] = pi = env.dataprovider.get_path_info("%s.%s" % (self.type, field))
