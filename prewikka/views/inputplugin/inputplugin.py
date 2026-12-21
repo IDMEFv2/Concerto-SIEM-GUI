@@ -1,5 +1,5 @@
 import pkg_resources
-from datetime import datetime
+from datetime import datetime, timezone
 import requests
 import json
 from prewikka import database, template, view, error, mainmenu, response
@@ -80,7 +80,17 @@ class InputPluginView(view.View):
             step = 0
         for js in json.loads(data[0][2]):
             if env.request.parameters.get("create_time"):
-                js["CreateTime"] = datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+                FMT = "%Y-%m-%dT%H:%M:%SZ"
+                def parse_utc(value: str) -> datetime:
+                    return datetime.strptime(value, FMT).replace(tzinfo=timezone.utc)
+                old_time = js["CreateTime"]
+                new_create_time = datetime.now(timezone.utc).strftime(FMT)
+                js["CreateTime"] = new_create_time
+                delta = parse_utc(new_create_time) - parse_utc(old_time)
+                for i in ["StartTime", "EndTime","ReportTime"]:
+                    if i in js and js[i]:
+                        new_start_time = parse_utc(js[i]) + delta
+                        js[i] = new_start_time.strftime(FMT)
             self.insert_idmefv2(js)
             time.sleep(step/1000)
         return response.PrewikkaResponse({"type": "reload", "target": "view"})
@@ -93,6 +103,16 @@ class InputPluginView(view.View):
         if n_step < 0 or n_step > len(i):
             return response.PrewikkaResponse({"type": "reload", "target": "view"})
         if env.request.parameters.get("create_time"):
-            i[n_step]["CreateTime"] = datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+            FMT = "%Y-%m-%dT%H:%M:%SZ"
+            def parse_utc(value: str) -> datetime:
+                return datetime.strptime(value, FMT).replace(tzinfo=timezone.utc)
+            old_time = i[n_step]["CreateTime"]
+            new_create_time = datetime.now(timezone.utc).strftime(FMT)
+            i[n_step]["CreateTime"] = new_create_time
+            delta = parse_utc(new_create_time) - parse_utc(old_time)
+            for ii in ["StartTime", "EndTime","ReportTime"]:
+                if ii in i[n_step] and i[n_step][ii]:
+                    new_start_time = parse_utc(i[n_step][ii]) + delta
+                    i[n_step][ii] = new_start_time.strftime(FMT)
         self.insert_idmefv2(i[n_step])
         return response.PrewikkaResponse({})
