@@ -81,8 +81,8 @@ class InputPluginView(view.View):
         for js in json.loads(data[0][2]):
             if env.request.parameters.get("create_time"):
                 FMT = "%Y-%m-%dT%H:%M:%SZ"
-                def parse_utc(value: str) -> datetime:
-                    return datetime.strptime(value, FMT).replace(tzinfo=timezone.utc)
+                def parse_utc(ts: str) -> datetime:
+                    return datetime.fromisoformat(ts.replace("Z", "+00:00")).replace(tzinfo=timezone.utc)
                 old_time = js["CreateTime"]
                 new_create_time = datetime.now(timezone.utc).strftime(FMT)
                 js["CreateTime"] = new_create_time
@@ -104,8 +104,8 @@ class InputPluginView(view.View):
             return response.PrewikkaResponse({"type": "reload", "target": "view"})
         if env.request.parameters.get("create_time"):
             FMT = "%Y-%m-%dT%H:%M:%SZ"
-            def parse_utc(value: str) -> datetime:
-                return datetime.strptime(value, FMT).replace(tzinfo=timezone.utc)
+            def parse_utc(ts: str) -> datetime:
+                return datetime.fromisoformat(ts.replace("Z", "+00:00")).replace(tzinfo=timezone.utc)
             old_time = i[n_step]["CreateTime"]
             new_create_time = datetime.now(timezone.utc).strftime(FMT)
             i[n_step]["CreateTime"] = new_create_time
