@@ -1,9 +1,9 @@
 <%inherit file="/prewikka/templates/htmldocument.mak" />
 
-<%!
+<%
 from prewikka import utils, env
 import pkg_resources
-software = "<div>" + env.request.user.name + " " + pkg_resources.get_distribution('prewikka').version + " " + env.config.interface.get("software", "<img src='prewikka/images/prelude-logo.png' alt='Prelude' />") + "</div>"
+software = "<div>" + (env.request.user.name if env.request.user else "") + " " + pkg_resources.get_distribution('prewikka').version + " " + env.config.interface.get("software", "<img src='prewikka/images/prelude-logo.png' alt='Prelude' />") + "</div>"
 %>
 
 <div id="prewikka-notifications-container"></div>
