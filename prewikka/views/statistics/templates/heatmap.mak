@@ -1,4 +1,4 @@
-<%inherit file="/prewikkapro/views/statistics/templates/widgetedition.mak" />
+<%inherit file="/prewikka/views/statistics/templates/widgetedition.mak" />
 
 <%block name="form_options">
   <div class="form-group">

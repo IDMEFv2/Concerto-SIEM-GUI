@@ -1,0 +1,25 @@
+div.d3-chord {
+    text-align: center;
+    font: 10px sans-serif;
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+
+div.d3-chord circle {
+    pointer-events: all;
+}
+
+div.d3-chord path.group {
+    fill-opacity: .8;
+}
+
+div.d3-chord path.chord {
+    fill-opacity: .8;
+    stroke: #000;
+    stroke-width: .25px;
+}
+
+div.d3-chord path:hover {
+    fill-opacity: .5;
+}

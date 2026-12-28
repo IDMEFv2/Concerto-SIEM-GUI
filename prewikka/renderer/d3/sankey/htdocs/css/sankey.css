@@ -1,0 +1,14 @@
+div.d3-sankey {
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+
+div.d3-sankey .node rect {
+    cursor: move;
+    shape-rendering: crispEdges;
+}
+
+div.d3-sankey .node text {
+    pointer-events: none;
+}

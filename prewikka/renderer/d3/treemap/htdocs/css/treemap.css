@@ -1,0 +1,15 @@
+div.d3-treemap {
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+
+div.d3-treemap text {
+    pointer-events: none;
+    fill: black;
+}
+
+div.d3-treemap .children rect.parent,
+div.d3-treemap .grandparent rect {
+    cursor: pointer;
+}
