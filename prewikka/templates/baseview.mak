@@ -247,7 +247,14 @@ def _get_view_url(section, tabs):
         </a>
         <ul class="dropdown-menu dropdown-menu-theme">
             % for section, tabs, name in sections:
-            ${write_menu({"name": name}, section, tabs)}
+              % if section.startswith(">"):
+                <% url = url_for(section.split('>')[1], _default=None) %>
+                % if url:
+                  <li><a href="${ url }" force-ext-mini="True">${ _(section.split('>')[2]) }</a></li>
+                % endif
+              % else:
+                ${write_menu({"name": name}, section, tabs)}
+              % endif
             % endfor
         </ul>
     </li>
@@ -306,10 +313,6 @@ def _get_view_url(section, tabs):
             % endfor
 
                 <li role="separator" class="divider"></li>
-                <% url = url_for('InputPluginView.inputplugin', _default=None) %>
-                % if url:
-                <li><a href="${ url }" force-ext-mini="True">${ _("Import IDMEFv2") }</a></li>
-                % endif
                 <% url = url_for('About.about', _default=None) %>
                 % if url:
                 <li><a href="${ url }">${ _("About") }</a></li>
